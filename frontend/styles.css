@@ -1,0 +1,28 @@
+:root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #111; background: #f5f5f3; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(760px, calc(100% - 32px)); margin: 64px auto; }
+header { margin-bottom: 36px; }
+h1 { font-size: clamp(2rem, 8vw, 4rem); letter-spacing: -.06em; margin: 0; }
+header p { color: #666; margin: 8px 0 0; }
+#drop-zone { min-height: 210px; border: 2px dashed #aaa; border-radius: 4px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: .15s; }
+#drop-zone:hover, #drop-zone:focus, #drop-zone.dragging { border-color: #111; background: #fafafa; outline: none; }
+.upload-mark { font-size: 48px; font-weight: 200; }
+#drop-zone strong { font-size: 18px; }
+#drop-zone small { color: #777; margin-top: 6px; }
+#transfers { margin: 18px 0; }
+.transfer { background: #fff; border: 1px solid #ddd; padding: 12px; margin-bottom: 8px; }
+.transfer-row, .book, .list-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+progress { width: 100%; height: 6px; margin-top: 8px; accent-color: #111; }
+.list-heading { margin-top: 36px; border-bottom: 2px solid #111; }
+h2 { margin: 0 0 10px; font-size: 18px; }
+button { border: 0; background: transparent; text-decoration: underline; cursor: pointer; color: inherit; }
+.book { padding: 15px 4px; border-bottom: 1px solid #ccc; }
+.book-info { min-width: 0; }
+.book-name { overflow-wrap: anywhere; }
+.book-size { display: block; color: #777; font-size: 12px; margin-top: 3px; }
+.download { border: 1px solid #111; padding: 7px 12px; text-decoration: none; flex: none; }
+.empty { color: #777; text-align: center; padding: 28px; }
+#toast { position: fixed; right: 24px; bottom: 24px; background: #111; color: #fff; padding: 14px 18px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s; max-width: calc(100% - 48px); }
+#toast.show { opacity: 1; transform: none; }
+@media (max-width: 520px) { main { margin-top: 32px; } #drop-zone { min-height: 180px; } }

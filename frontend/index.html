@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kindle Books</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header><h1>Kindle Books</h1><p>家庭图书传输站</p></header>
+      <section id="drop-zone" tabindex="0" role="button" aria-label="选择或拖入图书">
+        <input id="file-input" type="file" multiple hidden />
+        <span class="upload-mark">＋</span>
+        <strong>拖动图书到这里</strong>
+        <small>或者点击选择文件</small>
+      </section>
+      <section id="transfers" aria-live="polite"></section>
+      <div class="list-heading"><h2>图书</h2><button id="refresh" type="button">刷新</button></div>
+      <section id="book-list"><p class="empty">正在读取…</p></section>
+    </main>
+    <div id="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
