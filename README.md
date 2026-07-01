@@ -2,6 +2,8 @@
 
 家庭内网使用的极简图书上传、下载服务。文件直接保存在项目的 `books/` 目录。
 
+![Kindle Books 网页界面](docs/kindle-books-ui.png)
+
 首页的图书列表由服务端直接渲染，不依赖 JavaScript；旧款 Kindle 浏览器即使不支持现代 JavaScript，也可以查看列表并直接下载。现代浏览器仍提供拖放上传、传输进度和完成通知。
 
 ## Docker Compose 长期运行
