@@ -1,0 +1,14 @@
+services:
+  kindle-service:
+    build:
+      context: .
+    image: kindle-service:local
+    container_name: kindle-service
+    init: true
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    environment:
+      MAX_UPLOAD_SIZE_MB: "1024"
+    volumes:
+      - ./books:/app/books
