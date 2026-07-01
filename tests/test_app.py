@@ -11,6 +11,20 @@ def test_health():
     assert response.json() == {"status": "ok"}
 
 
+def test_homepage_renders_books_without_javascript():
+    name = "kindle test & book.epub"
+    book = BOOKS_DIR / name
+    book.write_bytes(b"book")
+    try:
+        response = client.get("/")
+        assert response.status_code == 200
+        assert "kindle test &amp; book.epub" in response.text
+        assert 'href="/api/books/kindle%20test%20%26%20book.epub"' in response.text
+        assert "正在读取" not in response.text
+    finally:
+        book.unlink(missing_ok=True)
+
+
 def test_upload_list_and_download():
     name = "test-book.epub"
     content = b"example book"

@@ -82,5 +82,5 @@ fileInput.addEventListener('change', () => [...fileInput.files].forEach(upload))
 ['dragenter', 'dragover'].forEach((type) => dropZone.addEventListener(type, (event) => { event.preventDefault(); dropZone.classList.add('dragging'); }));
 ['dragleave', 'drop'].forEach((type) => dropZone.addEventListener(type, (event) => { event.preventDefault(); dropZone.classList.remove('dragging'); }));
 dropZone.addEventListener('drop', (event) => [...event.dataTransfer.files].forEach(upload));
-document.querySelector('#refresh').addEventListener('click', loadBooks);
+document.querySelector('#refresh').addEventListener('click', (event) => { event.preventDefault(); loadBooks(); });
 loadBooks();

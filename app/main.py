@@ -1,8 +1,10 @@
 import os
+from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -24,6 +26,39 @@ def safe_book_path(filename: str) -> Path:
     if not filename or filename in {".", ".."} or Path(filename).name != filename:
         raise HTTPException(status_code=400, detail="无效的文件名")
     return BOOKS_DIR / filename
+
+
+def format_size(size: int) -> str:
+    value = float(size)
+    for unit in ("B", "KB", "MB", "GB"):
+        if value < 1024 or unit == "GB":
+            return f"{value:.1f} {unit}" if unit != "B" and value < 10 else f"{value:.0f} {unit}"
+        value /= 1024
+    return f"{size} B"
+
+
+def render_book_list() -> str:
+    books = list_books()
+    if not books:
+        return '<p class="empty">还没有图书</p>'
+    return "".join(
+        (
+            '<div class="book">'
+            '<div class="book-info">'
+            f'<span class="book-name">{escape(str(book["name"]))}</span>'
+            f'<small class="book-size">{format_size(int(book["size"]))}</small>'
+            '</div>'
+            f'<a class="download" href="/api/books/{quote(str(book["name"]), safe="")}">下载</a>'
+            '</div>'
+        )
+        for book in books
+    )
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def index() -> HTMLResponse:
+    template = (FRONTEND_DIR / "index.html").read_text(encoding="utf-8")
+    return HTMLResponse(template.replace("<!-- BOOK_LIST -->", render_book_list()))
 
 
 @app.get("/api/health", tags=["system"])
