@@ -57,7 +57,7 @@ function upload(file) {
   const data = new FormData(); data.append('file', file);
   const xhr = new XMLHttpRequest(); xhr.open('POST', '/api/books');
   xhr.upload.onprogress = (event) => { if (event.lengthComputable) { const value = Math.round(event.loaded / event.total * 100); view.progress.value = value; view.label.textContent = `${value}%`; } };
-  xhr.onload = () => { if (xhr.status >= 200 && xhr.status < 300) { view.progress.value = 100; view.label.textContent = '完成'; notify(`${file.name} 上传完成`); loadBooks(); } else { view.label.textContent = '失败'; notify(`${file.name} 上传失败`); } };
+  xhr.onload = () => { if (xhr.status >= 200 && xhr.status < 300) { view.progress.value = 100; view.label.textContent = '完成'; notify(`${file.name} 上传完成`); loadBooks(); } else { view.label.textContent = '失败'; let message = `${file.name} 上传失败`; try { message = JSON.parse(xhr.responseText).detail || message; } catch (_) {} notify(message); } };
   xhr.onerror = () => { view.label.textContent = '失败'; notify(`${file.name} 上传失败`); };
   xhr.send(data);
 }

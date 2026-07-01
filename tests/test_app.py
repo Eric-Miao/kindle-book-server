@@ -5,6 +5,12 @@ from app.main import BOOKS_DIR, app
 client = TestClient(app)
 
 
+def test_health():
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
 def test_upload_list_and_download():
     name = "test-book.epub"
     content = b"example book"
@@ -31,3 +37,12 @@ def test_rejects_unsafe_filename():
 
 def test_missing_book_returns_404():
     assert client.get("/api/books/missing.epub").status_code == 404
+
+
+def test_rejects_oversized_upload(monkeypatch):
+    monkeypatch.setattr("app.main.MAX_UPLOAD_SIZE", 4)
+    name = "too-large.epub"
+    response = client.post("/api/books", files={"file": (name, b"12345")})
+    assert response.status_code == 413
+    assert not (BOOKS_DIR / name).exists()
+    assert not (BOOKS_DIR / f".{name}.uploading").exists()

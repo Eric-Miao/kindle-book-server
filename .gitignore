@@ -5,3 +5,5 @@ __pycache__/
 .pytest_cache/
 books/*
 !books/.gitkeep
+logs/*
+!logs/.gitkeep
